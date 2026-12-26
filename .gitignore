@@ -1,0 +1,13 @@
+node_modules/
+dist/
+masters/
+tests/*.jpg
+.DS_Store
+
+.env*
+.vercel/
+
+assets/rainier.png
+*.key
+*.dat
+tests/boots.webm
