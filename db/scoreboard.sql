@@ -6,7 +6,7 @@ grant usage on schema rainier to rainier_board;
 create table rainier.scores (
  run_id uuid primary key,
  name text not null check (char_length(name) between 1 and 18),
- points integer not null check (points between -100000 and 7000),
+ points integer not null check (points between 0 and 7000),
  finished_at timestamptz not null default now()
 );
 alter table rainier.scores enable row level security;

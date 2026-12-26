@@ -92,7 +92,7 @@ export function total(run) {
     [...used].filter((i) => i > 10).length > 1
   )
     return;
-  return sum;
+  return Math.max(0, sum);
 }
 export default async function scores(req, res) {
   res.setHeader("Cache-Control", "no-store");
@@ -100,7 +100,7 @@ export default async function scores(req, res) {
   try {
     if (req.method === "GET") {
       const { rows } = await db().query(
-        "select name, points from rainier.scores order by points desc,finished_at limit 10",
+        "select name, points from rainier.scores where points >= 0 order by points desc,finished_at limit 10",
       );
       return res.status(200).json({ rows });
     }

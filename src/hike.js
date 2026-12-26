@@ -69,6 +69,13 @@ export function spotAt(s) {
       s.d <= o.at + (o.type === "bear" ? 0 : o.type === "marmot" ? 2.8 : 5),
   );
 }
+// Only charge points already earned. The server subtracts this same total.
+function deduct(s, cost) {
+  const paid = Math.min(s.score, cost);
+  s.score -= paid;
+  s.penalty += paid;
+  return paid ? "−" + paid + " pts" : "0 pts";
+}
 export function consume(s, act) {
   if (act === "snack") {
     if (!s.snacks) return "The last crumb is gone.";
@@ -103,26 +110,21 @@ export function consume(s, act) {
   }
   if (act === "pee") {
     if (!s.bladder) return "Nothing in the tank.";
-    let wc = nearWC(s),
-      p = wc ? 0 : 75;
-    s.score -= p;
-    s.penalty += p;
+    const wc = nearWC(s);
     s.bladder = 0;
     s.urgent = 0;
     s.WC++;
     s.minutes += wc ? 2 : 12;
     return wc
       ? "Restroom stop  ·  What a relief!"
-      : "Privacy break  ·  −75 pts  ·  +12 min";
+      : "Privacy break  ·  " + deduct(s, 75) + "  ·  +12 min";
   }
   if (act === "rest") {
     if (s.energy >= 85) return "You’re ready to hike.";
     s.energy = Math.min(100, s.energy + 28);
     s.minutes += 20;
     s.breaks++;
-    s.score -= 65;
-    s.penalty += 65;
-    return "Socks off. Feet up.  ·  +28 energy  ·  −65 pts";
+    return "Socks off. Feet up.  ·  +28 energy  ·  " + deduct(s, 65);
   }
 }
 export function choose(s, i) {
@@ -226,11 +228,9 @@ export function travel(s, dt, input) {
     if (s.urgent > 18 && s.mode === "walk") {
       s.urgent = 0;
       s.bladder = 0;
-      s.score -= 180;
-      s.penalty += 180;
       s.minutes += 18;
       s.WC++;
-      return "Emergency pee stop!  ·  −180 pts";
+      return "Emergency pee stop!  ·  " + deduct(s, 180);
     }
   }
   return result;

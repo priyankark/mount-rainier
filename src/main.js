@@ -108,7 +108,7 @@ let s = blank(),
   phase = 0,
   hiddenAudio = false;
 try {
-  best = Number(localStorage.getItem("rainier.best")) || 0;
+  best = Math.max(0, Number(localStorage.getItem("rainier.best")) || 0);
 } catch {}
 const world = makeWorld(game);
 const button = (a, body, style = "btn", label = "") =>
@@ -211,7 +211,7 @@ const guide = () =>
       ],
       [
         "toilet",
-        "Press P to pee. Use a WC at Paradise or Panorama Point for free. A privacy break costs 75 points. Wait too long and lose 180.",
+        "Press P to pee. Use a WC at Paradise or Panorama Point for free. A privacy break costs 75 points. Wait too long and lose 180. Your score stops at zero.",
       ],
       [
         "camera",
@@ -424,7 +424,12 @@ function eventMenu() {
               "Take a break before the next climb.",
               (s.snacks
                 ? button("snack", "Eat trail mix", "btn primary")
-                : "") + button("rest", "Rest 20 min · −65"),
+                : "") +
+                button(
+                  "rest",
+                  "Rest 20 min · " +
+                    (s.score ? "−" + Math.min(s.score, 65) : "Free"),
+                ),
             ];
   return (
     status() +
@@ -617,7 +622,11 @@ function screen() {
         circle("full", "maximize", "Fullscreen") +
         '</div><div class="row">' +
         (prior === "walk"
-          ? button("rest", "Rest · +28 energy for 65 pts", "link")
+          ? button(
+              "rest",
+              "Rest · +28 energy for " + Math.min(s.score, 65) + " pts",
+              "link",
+            )
           : "") +
         button("reset", "Restart", "link") +
         "</div>",
