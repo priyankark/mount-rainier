@@ -137,7 +137,7 @@ function title() {
       document.fullscreenElement ? "minimize" : "maximize",
       "Fullscreen",
     ) +
-    '</div><div class="hero"><h1>Mount<span>Rainier</span></h1><div class="sub">HIKING SIMULATOR</div><div class="actions">' +
+    '</div><div class="hero"><h1>Mount<span>Rainier</span></h1><div class="sub">HIKING SIMULATOR</div><div class="pcOnly"><strong>PC only</strong><span>Keyboard and mouse required</span></div><div class="actions">' +
     button("gear", "Start hike" + icon("arrow-right"), "btn primary start") +
     button("help", icon("book-open") + "How to play", "link") +
     '</div></div><div class="corner">' +
