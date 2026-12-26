@@ -19,7 +19,7 @@ The Photos button opens your current hike and a collection of best shots across 
 - Hold W to walk, S to backtrack and Shift to run. Use A or D to steer around mud, slush, wet stones and scree and to choose a route. The arrow keys work too.
 - Space or the Hike button toggles auto-hike. It stops near new photo subjects. Hit Space again to resume. Tap a hazard warning to dodge it on touchscreens.
 - Press 1 for trail mix at 12–40 energy to get +46 energy and 100 points. Press 2 for water. Low hydration makes each step harder. With no food, rest from the pause menu.
-- P takes a bathroom break. WCs are free. Elsewhere, you lose 75 points for the delay. At a full bladder, keep hiking too long and an emergency costs 180 points.
+- P takes a bathroom break. WCs are free. Elsewhere, you can stop once the bladder gauge reaches 10%. A break costs up to 75 points and an emergency costs up to 180. Extra taps before the gauge refills cost no time or points.
 - At a camera cue use C. Drag or use the arrows to line up the yellow ring with the crosshair, or press F to center. Use + and − for the lens, and Space to shoot. Catch a marmot standing for bonus points. Retaking a photo can improve your score.
 - Esc pauses or backs out. Use Photos or G for the journal. The trophy opens the leaderboard. After finishing, enter a public display name to post your score or skip it and hike again.
 - Each hike has two rare animals. Look for a pika or mountain goat early, followed by an elk, Cascade red fox or mountain lion. New subjects have priority. A rare photo earns 250 extra points. Center the subject, match the zoom and wait for the pose to earn 100 more.

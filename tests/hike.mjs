@@ -35,6 +35,46 @@ for (let i = 0; i < 3; i++) {
   }
 }
 assert.equal(Object.keys(saved).length, 5);
+// A paid break followed by rapid taps on the move must count only once.
+{
+  const h = {
+    ...blank(),
+    mode: "walk",
+    score: 350,
+    d: 12,
+    far: 12,
+    bladder: 9.99,
+  };
+  const before = structuredClone(h);
+  assert.match(consume(h, "pee"), /No charge/);
+  assert.deepEqual(h, before);
+  h.bladder = 10;
+  assert.match(consume(h, "pee"), /−75 pts/);
+  assert.equal(h.minutes, 12);
+  const control = structuredClone(h);
+  for (let i = 0; i < 925; i++) {
+    const motion = { forward: true, side: 0 };
+    for (const state of [h, control]) travel(state, 1 / 120, motion);
+    consume(h, "pee");
+  }
+  assert.deepEqual(h, control);
+  assert.equal(h.WC, 1);
+  assert.equal(h.penalty, 75);
+  consume(h, "drink");
+  assert.match(consume(h, "pee"), /−75 pts/);
+  assert.equal(h.WC, 2);
+  assert.equal(h.penalty, 150);
+  const wc = { ...blank(), mode: "walk", score: 175, bladder: 1 };
+  consume(wc, "pee");
+  travel(wc, 1 / 60, { forward: true, side: 0 });
+  const afterWC = structuredClone(wc);
+  consume(wc, "pee");
+  assert.deepEqual(wc, afterWC);
+  assert.equal(wc.WC, 1);
+  assert.ok(wc.minutes < 3);
+  assert.equal(wc.score, 175);
+  console.log("Verified 925 extra taps, refill threshold and free WC.");
+}
 let s = blank();
 s.mode = "walk";
 for (let i = 0; i < 3; i++) consume(s, "drink");

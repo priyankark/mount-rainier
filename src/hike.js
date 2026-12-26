@@ -44,6 +44,7 @@ export const blank = () => ({
   WC: 0,
   far: 0,
 });
+export const privacyMinimum = 10;
 export const nearWC = (s) => privies.some((d) => Math.abs(s.d - d) < 7);
 export const timed = (s) =>
   Math.round(s.energy) >= 12 && Math.round(s.energy) <= 40;
@@ -109,8 +110,12 @@ export function consume(s, act) {
         : "Water  ·  +" + Math.round(n) + " hydration";
   }
   if (act === "pee") {
-    if (!s.bladder) return "Nothing in the tank.";
     const wc = nearWC(s);
+    // Walking refills a fraction each frame. Ignore taps until the gauge refills.
+    if (s.bladder < (wc ? 1 : privacyMinimum))
+      return wc
+        ? "Nothing in the tank."
+        : `Below ${privacyMinimum}%  ·  No break needed  ·  No charge`;
     s.bladder = 0;
     s.urgent = 0;
     s.WC++;

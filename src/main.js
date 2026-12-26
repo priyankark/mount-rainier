@@ -50,6 +50,7 @@ import {
   choose,
   timed,
   nearWC,
+  privacyMinimum,
   spotAt,
   clock,
 } from "./hike";
@@ -211,7 +212,7 @@ const guide = () =>
       ],
       [
         "toilet",
-        "Press P to pee. Use a WC at Paradise or Panorama Point for free. A privacy break costs 75 points. Wait too long and lose 180. Your score stops at zero.",
+        `Press P to pee. WCs at Paradise and Panorama Point are free. Elsewhere, you need ${privacyMinimum}% on the bladder gauge and a break costs up to 75 points. An emergency costs up to 180.`,
       ],
       [
         "camera",
@@ -380,7 +381,7 @@ function walk() {
 function update() {
   if (!$("score")) return;
   for (let k of ["water", "energy", "bladder"]) {
-    $(k).textContent = Math.round(s[k]);
+    $(k).textContent = k === "bladder" ? Math.floor(s[k]) : Math.round(s[k]);
     $(k + "Bar").style.width = s[k] + "%";
     $(k + "Bar").style.background = (k === "bladder" ? s[k] > 85 : s[k] < 20)
       ? "#ff653c"
@@ -806,8 +807,9 @@ function act(a) {
     if (s.mode === "pause" && prior !== "walk") return change(prior);
     if (s.mode !== "walk") change("walk");
     let used = s.snacks + s.drinks;
+    const stops = s.WC;
     let msg = consume(s, a);
-    audio.fx(a);
+    if (a !== "pee" || s.WC > stops) audio.fx(a);
     toast(msg);
     if (used > s.snacks + s.drinks) {
       s.gesture = a;
