@@ -1,7 +1,6 @@
 import { chromium } from "playwright";
 import assert from "node:assert/strict";
-import { mkdir, writeFile } from "node:fs/promises";
-await mkdir("masters", { recursive: true });
+import { writeFile } from "node:fs/promises";
 const b = await chromium.launch({ channel: "chrome" });
 try {
   const p = await b.newPage({ viewport: { width: 870, height: 540 } });
