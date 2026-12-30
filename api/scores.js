@@ -96,6 +96,14 @@ export function total(run) {
 }
 export default async function scores(req, res) {
   res.setHeader("Cache-Control", "no-store");
+  res.setHeader("Vary", "Origin");
+  // itch.io hosts browser games on this shared, credential-free origin.
+  if (req.headers.origin === "https://html-classic.itch.zone") {
+    res.setHeader("Access-Control-Allow-Origin", req.headers.origin);
+    res.setHeader("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
+    res.setHeader("Access-Control-Allow-Headers", "Content-Type");
+    if (req.method === "OPTIONS") return res.status(204).end();
+  }
   res.setHeader("X-Content-Type-Options", "nosniff");
   try {
     if (req.method === "GET") {

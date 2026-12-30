@@ -1,0 +1,186 @@
+#playerFeedback {
+  --fb-panel: #101927;
+  --fb-type: #fff3df;
+  --fb-accent: #f3cc8e;
+  --fb-font: Cinzel, Georgia, serif;
+  --fb-radius: 4px;
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(92vw, 480px);
+  max-height: 92dvh;
+  overflow: auto;
+  padding: clamp(20px, 4vmin, 34px);
+  border: 1px solid color-mix(in srgb, var(--fb-accent) 46%, transparent);
+  background: var(--fb-panel);
+  color: var(--fb-type);
+  border-radius: calc(var(--fb-radius) * 1.7);
+  font:
+    600 15px/1.5 Manrope,
+    system-ui,
+    sans-serif;
+  text-align: left;
+  box-shadow: 0 24px 90px #0008;
+  pointer-events: auto;
+  color-scheme: dark;
+}
+#playerFeedback[data-game="metamorphosis"] {
+  --fb-panel: #22170f;
+  --fb-accent: #f7d8a3;
+  --fb-font: var(--serif, Georgia), serif;
+  --fb-radius: 1px;
+}
+#playerFeedback[data-game="rainier"] {
+  --fb-panel: #112f2a;
+  --fb-accent: #ffcf60;
+  --fb-font: Manrope, system-ui, sans-serif;
+  --fb-radius: 11px;
+}
+#playerFeedback::backdrop {
+  background: #03070baf;
+  backdrop-filter: blur(6px);
+}
+#playerFeedback [hidden] {
+  display: none !important;
+}
+#playerFeedback .fb-game {
+  color: var(--fb-accent);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+}
+#playerFeedback h2 {
+  font: 700 clamp(26px, 4vmin, 34px)/1.15 var(--fb-font);
+  margin: 6px 0 22px;
+  letter-spacing: -0.025em;
+  text-transform: none;
+  color: inherit;
+}
+#playerFeedback fieldset {
+  border: 0;
+  margin: 0 0 20px;
+  padding: 0;
+  display: flex;
+  gap: 6px;
+  min-width: 0;
+}
+#playerFeedback fieldset label {
+  flex: 1;
+  position: relative;
+  cursor: pointer;
+}
+#playerFeedback fieldset input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+#playerFeedback fieldset span {
+  display: block;
+  border: 1px solid #ffffff38;
+  border-radius: var(--fb-radius);
+  text-align: center;
+  padding: 9px 0;
+  font-size: 13px;
+}
+#playerFeedback fieldset input:checked + span {
+  background: color-mix(in srgb, var(--fb-accent) 15%, transparent);
+  border-color: var(--fb-accent);
+  color: var(--fb-accent);
+}
+#playerFeedback :is(button, textarea):focus-visible,
+#playerFeedback input:focus-visible + span {
+  outline: 2px solid var(--fb-accent);
+  outline-offset: 3px;
+}
+#playerFeedback .fb-label {
+  display: block;
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+#playerFeedback textarea {
+  box-sizing: border-box;
+  width: 100%;
+  display: block;
+  padding: 13px;
+  resize: vertical;
+  min-height: 76px;
+  max-height: 38vh;
+  background: #0003;
+  border: 1px solid #ffffff59;
+  color: inherit;
+  border-radius: var(--fb-radius);
+  font:
+    500 15px/1.5 Manrope,
+    system-ui,
+    sans-serif;
+  user-select: text;
+  -webkit-user-select: text;
+  cursor: text;
+}
+#playerFeedback textarea::placeholder {
+  color: #ffffff99;
+}
+#playerFeedback .fb-info {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 12px;
+  color: #fffc;
+  margin-top: 10px;
+}
+#playerFeedback .fb-info span {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+#playerFeedback .fb-error:not(:empty) {
+  margin-top: 12px;
+  color: #ffcfb9;
+  font-size: 13px;
+}
+#playerFeedback .fb-buttons {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  margin-top: 22px;
+}
+#playerFeedback button {
+  border: 0;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  text-transform: none;
+  letter-spacing: normal;
+  color: inherit;
+  cursor: pointer;
+  background: transparent;
+  font:
+    700 14px Manrope,
+    system-ui,
+    sans-serif;
+  padding: 0 16px;
+  height: 42px;
+  border-radius: var(--fb-radius);
+}
+#playerFeedback button.fb-send {
+  background: var(--fb-accent);
+  color: var(--fb-panel);
+}
+#playerFeedback button:disabled {
+  opacity: 0.58;
+  cursor: default;
+}
+#playerFeedback button.fb-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 38px;
+  height: 38px;
+  font: 26px/1 system-ui;
+  padding: 0;
+}
+#playerFeedback button:not(:disabled):hover,
+#playerFeedback fieldset label:hover {
+  filter: brightness(1.12);
+  box-shadow: inset 0 0 0 100px #ffffff10;
+}

@@ -1,3 +1,5 @@
+import { setupFeedback } from "./feedback.js";
+import "./traffic.js";
 import { fieldNotes } from "./fieldNotes.js";
 import { passing, startYield, clearPeak } from "./events.js";
 import { position } from "./geography.js";
@@ -141,6 +143,7 @@ function title() {
     '</div><div class="hero"><h1>Mount<span>Rainier</span></h1><div class="sub">HIKING SIMULATOR</div><div class="pcOnly"><strong>PC only</strong><span>Keyboard and mouse required</span></div><div class="actions">' +
     button("gear", "Start hike" + icon("arrow-right"), "btn primary start") +
     button("help", icon("book-open") + "How to play", "link") +
+    '<button type="button" class="link" data-feedback>Feedback</button>' +
     '</div></div><div class="corner">' +
     icon("map-pin") +
     "Skyline Trail &nbsp; / &nbsp; Paradise, WA" +
@@ -527,6 +530,7 @@ function album(done) {
         board.postHTML(s) +
         '<div class="row endButtons">' +
         button("album", icon("images") + "Photos") +
+        '<button type="button" class="btn" data-feedback>Feedback</button>' +
         button("again", "Hike again", "btn primary") +
         "</div>" +
         board.boardHTML() +
@@ -1061,3 +1065,5 @@ function frame(ms) {
 }
 render();
 requestAnimationFrame(frame);
+
+setupFeedback("rainier");

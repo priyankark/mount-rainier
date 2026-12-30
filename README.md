@@ -45,3 +45,15 @@ Use Node 24 and npm. Run `npm ci` followed by `npm run dev` for the local Vite b
 Run `node tests/fieldNotes.mjs` to check the 14 photo subjects, journal persistence and mobile layouts. Run `node tests/footsteps.mjs` to check walking, running and stopping with the new audio. Run `node tests/scenic.mjs` with the dev server up for map, camera, cloud timing, courtesy and trail checks. Run `node tests/rare.mjs` with the dev server up to check the wildlife, scoring and gallery. Run `node tests/offline.mjs` after building to exercise offline play and JPEG download. `node tests/public.mjs` checks the public UI on three screen sizes.
 
 Three.js renders the modeled hiker, wildlife, plants, terrain, creek and trail furniture. The gear illustration was generated with OpenAI ImageGen. The instrumental and meadow ambience were created with OpenAI Sound and encoded as MP3s with short fades. Ten isolated boot steps generated with OpenAI Sound are edited into a mono WAV. Web Audio varies the steps with gait, footwear and trail surface. The HTML build includes notices for Three.js, Lucide, Anton and Manrope.
+
+## Site traffic
+
+The public Vercel site uses Vercel Web Analytics for page views. A visit can contribute to device, browser, country and referring site totals. The game reports its home URL without query strings or fragments. It skips analytics on local copies and previews, for Do Not Track or Global Privacy Control, and when an external referrer would disclose a path or query. The analytics integration sends no names, photos, inputs, saves or gameplay events. Blocking it does not affect play.
+
+Vercel builds supply the public analytics routes via `VITE_VERCEL_OBSERVABILITY_CLIENT_CONFIG`. A local build with no routing configuration leaves analytics inactive.
+
+## Player feedback
+
+Choose **Feedback** on the title or ending screen to send a private note to the creator. Select General, Bug or Idea, then write up to 1,200 characters. The form needs a connection to send. It keeps unsent text in memory until you reload or close the game. It sends the game, category, message and a random submission ID for retries. No display name or email is required.
+
+The browser uses the shared feedback endpoint in `src/feedback.js`. When hosting your own version, replace that endpoint with your own before publishing.
